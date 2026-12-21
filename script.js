@@ -147,14 +147,19 @@ const WHATSAPP_NUMERO = "526641692917";
      Elementos de secciones fijadas (pin)
      ------------------------------------------------------------------ */
   const manif = $("#nombre"), tour = $("#etiqueta"), exp = $("#expresiones"), campo = $("#campo");
-  const tourImg = $("#tourImg"), tourNum = $("#tourNum");
+  const tourImg = $("#tourImg"), tourImgB = $("#tourImgB"), tourNum = $("#tourNum");
   const tourSteps = $$(".tour__step"), tourRail = $$("#tourRail i");
-  const TOUR = [[0, 0, 1], [-25.9, -12.1, 2.3], [-64.4, -33.6, 2.2], [-132.4, -5.2, 2.4], [-50, -84, 2.0], [-40, -100, 2.0]];
+  // El paso 4 (firma del maestro) se ve en la contraetiqueta (tourImgB); los demás, en la etiqueta frontal.
+  const TOUR = [[0, 0, 1], [-18.5, -19, 2.3], [-71, -24.8, 2.2], [-132.4, -4, 2.4], [-30.6, -48, 1.55], [-18.2, -35, 1.35]];
+  const TOUR_BACK = 4;
   let tourStep = -1;
   function setTour(i) {
     if (i === tourStep) return; tourStep = i;
     const [tx, ty, s] = TOUR[i];
-    if (tourImg) tourImg.style.transform = "translate(" + tx + "%," + ty + "%) scale(" + s + ")";
+    const tr = "translate(" + tx + "%," + ty + "%) scale(" + s + ")";
+    if (i === TOUR_BACK) { if (tourImgB) tourImgB.style.transform = tr; }
+    else if (tourImg) tourImg.style.transform = tr;
+    if (tourImgB) tourImgB.classList.toggle("is-on", i === TOUR_BACK);
     tourSteps.forEach((el, k) => el.classList.toggle("is-active", k === i));
     tourRail.forEach((el, k) => el.classList.toggle("is-active", k === i));
     if (tourNum) tourNum.textContent = "0" + (i + 1);
