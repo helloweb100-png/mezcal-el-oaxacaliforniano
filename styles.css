@@ -247,7 +247,7 @@ html.rm .marq__track { animation-play-state: paused; }
 .manif { position: relative; background: radial-gradient(ellipse at 50% 30%, #F7F1E0, var(--parch) 60%, var(--parch2)); color: var(--ink); }
 .manif__stick { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0; overflow: hidden; }
 .manif__in { position: relative; z-index: 2; width: min(1240px, 100% - 64px); margin-inline: auto; }
-.manif__text { font-family: var(--f-serif); font-weight: 500; font-size: clamp(2rem, 6.4vw, 5rem); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); max-width: 17em; }
+.manif__text { font-family: var(--f-serif); font-weight: 500; font-size: clamp(2rem, 6.4vw, 5rem); font-size: clamp(2rem, min(6.4vw, 8.5svh), 5rem); line-height: 1.1; letter-spacing: -.01em; color: var(--ink); max-width: 17em; }
 .manif__w { display: inline; }
 html.ready:not(.rm) .manif__w { opacity: .16; transition: opacity .55s ease; }
 html.ready:not(.rm) .manif__w.is-lit { opacity: 1; }
